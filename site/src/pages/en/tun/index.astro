@@ -1,0 +1,41 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import brand from "../../../data/brand.json";
+---
+<Layout
+  lang="en"
+  altPath="/tun/"
+  title={`Enable TUN Mode & Fix WebRTC Leaks — ${brand.brand.projectNameEn}`}
+  description="Route CLI tools (CC, Codex, OpenCode) and desktop IDEs (AGY) cleanly without WebRTC or DNS leaks."
+>
+  <h1>Enable TUN Mode: Route CLI Tools & Stop WebRTC Leaks</h1>
+  <p class="lead">
+    If your browser works fine but terminal tools like <strong>CC, Codex, OpenCode</strong> time out — or leak tests show your local ISP IP via WebRTC — enable Clash Verge Rev's virtual network interface (TUN).
+  </p>
+
+  <section>
+    <h2>1. Select Rule Mode</h2>
+    <p>In Clash Verge Rev → <strong>Proxies</strong>, select <strong>Rule</strong> at the top. All AI domains are already prioritized through your server while domestic traffic goes direct.</p>
+  </section>
+
+  <section>
+    <h2>2. Install Service & Turn On TUN Mode</h2>
+    <div class="card">
+      <p>1. Open <strong>Settings</strong> on the left sidebar;</p>
+      <p>2. Next to <strong>Tun Mode</strong>, click the gear/service icon → <strong>Install</strong> and approve the OS prompt;</p>
+      <p>3. Toggle <strong>Tun Mode</strong> ON (on Windows, keep Strict Route enabled).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Verify in Terminal</h2>
+    <div class="codebox">
+      <div class="codebox__bar">
+        <span>Terminal Check</span>
+        <button class="copy-btn" data-copy="tun-cmd-en" data-copied="Copied!">Copy</button>
+      </div>
+      <pre id="tun-cmd-en"><code>curl -fsSL https://api.ipify.org && echo</code></pre>
+    </div>
+    <p>Once it prints your overseas VPS IPv4, CC, AGY, Codex, and OpenCode will connect seamlessly with zero manual proxy variables.</p>
+  </section>
+</Layout>

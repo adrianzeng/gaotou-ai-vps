@@ -1,0 +1,179 @@
+---
+import Layout from "../layouts/Layout.astro";
+import brand from "../data/brand.json";
+
+const { lang = "zh" } = Astro.props;
+const isEn = lang === "en";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const href = (p: string) => `${base}${p}`;
+const providers = (brand.vpsProviders || []).filter((p) => p.enabled !== false);
+const hotTools = brand.brand.hotTools || ["CC", "AGY", "Codex", "OpenCode", "Cursor"];
+
+const promptText = isEn
+  ? `Please set up my new server using the Gaotou AI VPS (gaotou-ai-vps) plan.
+
+Repository: ${brand.brand.repoUrl}
+Clone this repository locally, read AGENTS.md and skills/gaotou-ai-vps/SKILL.md in full,
+and run its scripts step by step to deploy and verify my server.
+Never print passwords, keys, or subscription URLs in chat.
+
+My server:
+- IP: 
+- Login method: initial password (prompt me via system dialog — do not ask me to paste it in chat)
+- SSH user & port: default
+- SSH alias I want to use: ai`
+  : `请按「糕头 AI VPS（gaotou-ai-vps）」方案配置我新买的海外服务器。
+
+方案仓库：${brand.brand.repoUrl}
+请先把该项目克隆到本机，完整阅读 AGENTS.md 与 skills/gaotou-ai-vps/SKILL.md，
+严格按照里面的安全规则和阶段脚本完成远程部署与全量验收。
+如果你无法在我的电脑上执行本地命令，请直接告诉我。
+
+我的服务器信息：
+- 服务器 IP：
+- 登录方式：初始密码（请弹出密码框让我自己输入，不要让我发在聊天记录里）
+- SSH 用户名和端口：默认
+- 以后想用这个名字免密登录：ai`;
+---
+
+<Layout
+  lang={lang}
+  altPath={isEn ? "/" : "/en/"}
+  title={isEn ? `${brand.brand.projectNameEn} — Clean VPS Setup for ${hotTools.join(" / ")}` : `${brand.brand.projectNameZh} — 专为 ${hotTools.join(" / ")} 打造的纯净自建节点`}
+  description={isEn ? "One-prompt AI agent VPS provisioning with Dual-ISP residential IP support and zero DNS/WebRTC leaks." : "把仓库发给本地 AI，10 分钟自动配好防封号、防锁区、零 DNS/WebRTC 泄露的专属海外节点。"}
+>
+  <div class="hero">
+    <div class="tags">
+      {hotTools.map((t) => <span class="tag">{t}</span>)}
+      <span class="tag">{isEn ? "Zero DNS/WebRTC Leak" : "防 DNS / WebRTC 泄露"}</span>
+      <span class="tag">{isEn ? "Agent Auto-Setup" : "AI 10分钟自动部署"}</span>
+    </div>
+    <h1>
+      {isEn
+        ? `Run ${hotTools.slice(0, 4).join(", ")} Smoothly Without Region Locks or Shared-IP Bans`
+        : `稳定畅用 ${hotTools.slice(0, 4).join("、")}，告别共享节点秒封号与锁区报错`}
+    </h1>
+    <p class="lead">
+      {isEn
+        ? "Rent a clean Dual-ISP overseas server, send one prompt to your local AI assistant, and get a hardened Reality + TLS setup with trusted Let's Encrypt IP certificates in ~10 minutes. You never even need to SSH into the server manually."
+        : "做法极简：租一台干净的双 ISP 原生住宅属性海外 VPS，复制一段话发给你电脑上的 AI，10 分钟远程自动配好正规 IP 证书、主备双节点与全栈 AI 分流规则。全程无需手动登录服务器。"}
+    </p>
+    <div class="cta-row">
+      <a class="btn btn--primary" href="#step-1">{isEn ? "Start Step 1: Pick a Clean VPS" : "从第 1 步开始：选干净服务器"}</a>
+      <a class="btn" href={href(isEn ? "/en/tun/" : "/tun/")}>{isEn ? "Fix CLI & WebRTC Leaks (TUN)" : "修复终端与 WebRTC 泄露"}</a>
+      <a class="btn" href={brand.social.xUrl} target="_blank" rel="noopener">X {brand.social.xHandle}</a>
+      {brand.social.tgHandle && (
+        <a class="btn" href={brand.social.tgUrl} target="_blank" rel="noopener">TG {brand.social.tgHandle}</a>
+      )}
+    </div>
+  </div>
+
+  <section>
+    <h2>{isEn ? "Why Shared Proxies Break AI Coding Tools" : "为什么普通代理跑不好海外 AI 编程工具？"}</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>{isEn ? "1. Abused Datacenter IPs" : "1. 万人骑脏 IP 触发风控"}</h3>
+        <p>{isEn ? "Shared proxy nodes and ultra-cheap VPS ranges are flagged as hosting proxies, causing endless CAPTCHAs or instant account suspension." : "公共机场与超低价机房段聚集大量滥用脚本，极易被标记为高危代理，导致高频验证甚至账号直接封禁。"}</p>
+      </div>
+      <div class="card">
+        <h3>{isEn ? "2. Missing Subdomains & DNS Leaks" : "2. 鉴权域名漏分流导致锁区"}</h3>
+        <p>{isEn ? "Tools like AGY and CC call dozens of auth and cloudcode endpoints. One leaked DNS lookup exposes your local ISP region." : "AGY、CC、Codex 会请求大量专属鉴权子域名，漏配一条或本地 DNS 抢答就会跳出 Region Not Supported。"}</p>
+      </div>
+      <div class="card">
+        <h3>{isEn ? "3. Terminal & WebRTC Bypass" : "3. 命令行与 WebRTC 绕过系统代理"}</h3>
+        <p>{isEn ? "System HTTP proxy alone misses terminal CLI processes and browser WebRTC UDP packets. Our setup pairs cleanly with TUN virtual NIC mode." : "只开系统代理管不到终端里的 CC / Codex / OpenCode 进程，也会漏掉浏览器 WebRTC 真实 IP；开启虚拟网卡（TUN）即可一次性根治。"}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="step-1">
+    <h2><span class="step-num">1</span>{isEn ? "Rent a Clean Overseas Server" : "租一台干净的海外服务器"}</h2>
+    {providers.map((p) => (
+      <div class="card card--provider">
+        <div class="provider-head">
+          <span class="tag">{isEn ? p.tagEn : p.tagZh}</span>
+          {!p.inStock && <span class="tag">{isEn ? "Out of Stock" : "暂时缺货"}</span>}
+        </div>
+        <h3>{isEn ? p.nameEn : p.nameZh}</h3>
+        <p><strong>{isEn ? p.highlightsEn : p.highlightsZh}</strong></p>
+        <p>{isEn ? p.noteEn : p.noteZh}</p>
+        <div class="cta-row" style="margin-top: 0.9rem;">
+          <a class="btn btn--primary" href={p.affiliateUrl} target="_blank" rel="noopener">
+            {isEn ? `Order on ${p.nameEn} Official Site →` : `前往 ${p.nameZh} 官网选购 →`}
+          </a>
+        </div>
+      </div>
+    ))}
+    <div class="callout">
+      {isEn
+        ? "After ordering, verify the OS is Ubuntu 24.04 LTS (or Debian 12+) in your provider dashboard, and note down three items: Server IPv4, root password, and SSH port. Disclosure: purchasing via referral links above supports this open-source guide at no extra cost."
+        : "买完后在后台确认系统为 Ubuntu 24.04（若不是可在后台点 Reinstall 免费重装），只需记下三样东西：服务器 IP、root 密码、SSH 端口。透明说明：上方为糕头自用邀请链接，不会增加你的购买费用。"}
+    </div>
+    <ul class="checklist">
+      <li><input type="checkbox" data-check="s1-os" /><span>{isEn ? "Server status is Running with Ubuntu 22.04+ / Debian 12+" : "商家后台显示服务器运行中，系统为 Ubuntu 22.04+ 或 Debian 12+"}</span></li>
+      <li><input type="checkbox" data-check="s1-ip" /><span>{isEn ? "Noted down public IPv4, root password, and SSH port" : "已记下服务器公网 IPv4、root 密码与 SSH 端口"}</span></li>
+    </ul>
+  </section>
+
+  <section id="step-2">
+    <h2><span class="step-num">2</span>{isEn ? "Send One Prompt to Your Local AI" : "复制一段话发给你电脑上的 AI"}</h2>
+    <p>
+      {isEn
+        ? "Open any local AI tool capable of running terminal commands on your computer (Codex, CC, AGY, OpenCode, Cursor). Fill in your server IP and send:"
+        : "打开你电脑上能执行本地命令的 AI 工具（Codex、CC、AGY、OpenCode、Cursor 等），填上第 1 步记下的服务器 IP 发给它："}
+    </p>
+    <div class="codebox">
+      <div class="codebox__bar">
+        <span>{isEn ? "Prompt for AI Agent" : "复制发给 AI 的话"}</span>
+        <button class="copy-btn" data-copy="ai-prompt" data-copied={isEn ? "Copied!" : "已复制！"}>{isEn ? "Copy Prompt" : "一键复制"}</button>
+      </div>
+      <pre id="ai-prompt"><code>{promptText}</code></pre>
+    </div>
+    <p>
+      {isEn
+        ? "A native password dialog will pop up on your screen — enter your root password once (never paste it into chat). In ~10 minutes, all 30+ checks will pass and a credentials file will appear on your Desktop."
+        : "开始后电脑会弹出一个系统密码框，输入一次 root 密码即可（切勿把密码直接发在聊天记录里）。约 10 分钟跑完验收，你的桌面上会自动生成《我的服务器-ai-订阅和账号.md》。"}
+    </p>
+  </section>
+
+  <section id="step-3">
+    <h2><span class="step-num">3</span>{isEn ? "Import Subscription & Enable TUN Mode" : "导入订阅并打开「虚拟网卡（TUN）」"}</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>{isEn ? "Windows / macOS / Linux" : "电脑端（首推 Clash Verge Rev）"}</h3>
+        <p>{isEn ? "Import the Clash subscription URL, choose Rule mode, and turn ON TUN Mode so terminal tools (CC, Codex, OpenCode) and WebRTC UDP traffic go through your clean VPS." : "导入桌面文件里的 Clash 订阅地址，选「规则（Rule）」模式，并打开「虚拟网卡模式（TUN）」——确保终端命令行里的 CC / Codex / OpenCode 与桌面 AGY 完整走隧道。"}</p>
+        <p><a href={href(isEn ? "/en/tun/" : "/tun/")}>{isEn ? "Read the TUN & WebRTC Guide →" : "查看 TUN 开启与防泄露详细步骤 →"}</a></p>
+      </div>
+      <div class="card">
+        <h3>{isEn ? "iPhone / Android / Router" : "手机端与软路由"}</h3>
+        <p>{isEn ? "iPhone: import the Shadowrocket URL in Shadowrocket. Android: import the Clash URL in FlClash. OpenWrt Router: add the Clash URL in OpenClash (Meta core, disable online converter)." : "iPhone 用 Shadowrocket 导入专属订阅；安卓用 FlClash 导入 Clash 订阅；软路由 OpenClash 直接填 Clash 订阅地址（Meta 内核，关闭在线转换）。"}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="step-4">
+    <h2><span class="step-num">4</span>{isEn ? "1-Minute Cleanliness & Trust Check" : "1 分钟出口纯净度与信任分自检"}</h2>
+    <p>
+      {isEn ? "Open " : "打开检测页 "}
+      <a href="https://ip.net.coffee/claude/" target="_blank" rel="noopener">https://ip.net.coffee/claude/</a>
+      {isEn ? " in your browser and verify:" : "，依次确认三项："}
+    </p>
+    <ul class="checklist">
+      <li><input type="checkbox" data-check="s4-ip" /><span>{isEn ? "Displayed IP matches your overseas VPS IPv4" : "显示的出口 IP 是你刚配好的海外服务器 IP"}</span></li>
+      <li><input type="checkbox" data-check="s4-leak" /><span>{isEn ? "DNS exit is overseas and WebRTC UDP exit matches your server IP (no local ISP leak)" : "DNS 出口在海外，且 WebRTC 的 UDP 出口也是服务器 IP（无国内 IP 泄露）"}</span></li>
+      <li><input type="checkbox" data-check="s4-score" /><span>{isEn ? "AI Trust Score is 70+ (Dual-ISP native IPs typically score very high)" : "AI 信任评分在 70 分以上（双 ISP 原生住宅 IP 通常得分极高）"}</span></li>
+    </ul>
+  </section>
+
+  <section id="faq">
+    <h2>{isEn ? "Common Questions" : "常见问题速查"}</h2>
+    <details class="faq">
+      <summary>{isEn ? "Certificate step failed during deployment?" : "部署时证书（cert）阶段报错停下了？"}</summary>
+      <p>{isEn ? "In 90% of cases, the cloud provider's Security Group / Firewall blocks inbound TCP port 80. Allow TCP 80, 443, 2443, 2096, 53998 in your provider dashboard and ask your AI to re-run the cert step." : "90% 是因为云服务商后台的「安全组 / 防火墙」拦截了 80 端口。去商家后台放行 TCP 80、443、2443、2096、53998，然后让 AI 重跑 cert 阶段即可。"}</p>
+    </details>
+    <details class="faq">
+      <summary>{isEn ? "Peak-hour speed feels slower on international routes?" : "双 ISP 原生线路晚高峰遇到轻微丢包怎么提速？"}</summary>
+      <p>{isEn ? "Dual-ISP residential routes prioritize IP cleanliness. If your local ISP throttles TCP at night, ask your AI to enable the built-in Hysteria2 QUIC module (remote.sh ai hy2, allow UDP 8443) or pair with a relay server using the built-in forward command." : "双 ISP 机器主打极致 IP 纯净度。若你所在运营商晚高峰跨国丢包，可让 AI 一键开启内置的 Hysteria2 抗丢包模块（remote.sh ai hy2，放行 UDP 8443），或用内置 forward 命令配合中转机加速。"}</p>
+    </details>
+  </section>
+</Layout>

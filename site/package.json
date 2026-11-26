@@ -1,0 +1,16 @@
+{
+  "name": "gaotou-ai-vps-site",
+  "private": true,
+  "license": "MIT",
+  "description": "糕头 AI VPS 双语图文站 (https://gaotou.cc.cd)",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4410",
+    "build": "node ../scripts/sync-brand.mjs && astro build",
+    "preview": "astro preview --port 4410",
+    "release": "npm run build && npx wrangler deploy"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  }
+}

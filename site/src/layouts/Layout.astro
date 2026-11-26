@@ -1,0 +1,84 @@
+---
+import brand from "../data/brand.json";
+const { title, description = "", lang = "zh", altPath = "/en/" } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const href = (p: string) => `${base}${p}`;
+const isEn = lang === "en";
+---
+<!doctype html>
+<html lang={isEn ? "en" : "zh-CN"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" type="image/svg+xml" href={href("/favicon.svg")} />
+    <link rel="stylesheet" href={href("/site.css")} />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href={href(isEn ? "/en/" : "/")}>
+          <span class="brand__dot"></span>
+          <span>{isEn ? brand.brand.projectNameEn : brand.brand.projectNameZh}</span>
+        </a>
+        <nav class="nav">
+          <a href={href(isEn ? "/en/#step-1" : "/#step-1")}>{isEn ? "1. Buy VPS" : "1. 选服务器"}</a>
+          <a href={href(isEn ? "/en/#step-2" : "/#step-2")}>{isEn ? "2. AI Deploy" : "2. AI 自动部署"}</a>
+          <a href={href(isEn ? "/en/tun/" : "/tun/")}>{isEn ? "TUN & Anti-Leak" : "TUN 防泄露"}</a>
+          <a href={brand.brand.repoUrl} target="_blank" rel="noopener">GitHub</a>
+          <a class="pill" href={href(altPath)}>{isEn ? "中文" : "English"}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <slot />
+
+      <footer class="footer">
+        <p>
+          <strong>{isEn ? brand.brand.projectNameEn : brand.brand.projectNameZh}</strong> ·
+          <a href={brand.social.xUrl} target="_blank" rel="noopener">X {brand.social.xHandle}</a> ·
+          {brand.social.tgHandle && (
+            <>
+              <a href={brand.social.tgUrl} target="_blank" rel="noopener">TG {brand.social.tgHandle}</a> ·
+            </>
+          )}
+          <a href={brand.brand.repoUrl} target="_blank" rel="noopener">GitHub</a>
+        </p>
+        <p>{isEn ? brand.social.supportNoteEn : brand.social.supportNoteZh}</p>
+        {brand.companionGuide?.enabled && (
+          <div class="callout">
+            <strong>{isEn ? brand.companionGuide.titleEn : brand.companionGuide.titleZh}：</strong>
+            {isEn ? brand.companionGuide.descEn : brand.companionGuide.descZh}{" "}
+            <a href={brand.companionGuide.url} target="_blank" rel="noopener">{brand.companionGuide.url}</a>
+          </div>
+        )}
+      </footer>
+    </main>
+
+    <script is:inline>
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-copy");
+          const el = id ? document.getElementById(id) : null;
+          if (!el) return;
+          try {
+            await navigator.clipboard.writeText(el.innerText);
+            const prev = btn.textContent;
+            btn.textContent = btn.getAttribute("data-copied") || "Copied!";
+            setTimeout(() => { btn.textContent = prev; }, 1800);
+          } catch {}
+        });
+      });
+
+      document.querySelectorAll("input[data-check]").forEach((box) => {
+        const key = "gt-check:" + box.getAttribute("data-check");
+        box.checked = localStorage.getItem(key) === "1";
+        box.addEventListener("change", () => {
+          localStorage.setItem(key, box.checked ? "1" : "0");
+        });
+      });
+    </script>
+  </body>
+</html>

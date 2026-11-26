@@ -1,0 +1,34 @@
+{
+  "zh": {
+    "title": "{alias} 服务器登录与订阅信息（糕头 AI VPS）",
+    "warn": "这份文件包含全部密码、订阅链接与密钥，仅保存在你自己的电脑上，请勿发群、截图或上传。",
+    "item": "项目", "value": "内容", "ssh": "SSH 免密登录", "ip": "服务器 IP", "tz": "时区",
+    "subs": "代理订阅（推荐开启虚拟网卡 TUN 模式）", "use": "适用客户端", "url": "订阅地址", "mobile": "Shadowrocket（iPhone / iPad）",
+    "nodes": "已部署节点：`{reality}`（主力，TCP 443）、`{tls}`（备用，TCP 2443）。",
+    "hy2_h": "Hysteria2 高速抗丢包节点（独立链接）",
+    "hy2_note": "采用同一张受信任 Let's Encrypt IP 证书（无需开启跳过证书验证），适合跨国弱网或晚高峰提速直接导入支持 Hysteria2 的客户端。",
+    "panel": "3x-ui 管理面板", "addr": "地址", "user": "用户名", "pass": "密码",
+    "cpa_mgmt": "管理中心", "cpa_key": "管理中心登录 Key", "cpa_base": "API 地址（Base URL）", "api_key": "API Key",
+    "empty": "刚部署完尚未添加上游账号：登录管理中心添加你自己的账号或供应商 Key 后即可统一调用。",
+    "guide_h": "使用前必查（防封号 / 防锁区）",
+    "guide_1": "1. 电脑端 Clash Verge Rev 导入订阅后，切到「规则」模式并打开「虚拟网卡模式（TUN）」，确保终端里的 CC / Codex / OpenCode 与桌面 AGY 流量完整走隧道。",
+    "guide_2": "2. 打开 https://ip.net.coffee/claude/ 确认出口 IP、海外 DNS 与 WebRTC UDP 出口全部显示为本服务器 IP。",
+    "guide_3": "3. 完整图文手册与排障指南："
+  },
+  "en": {
+    "title": "{alias} Server Login & Subscriptions (Gaotou AI VPS)",
+    "warn": "This file contains all passwords, subscription URLs and keys. Keep it only on your computer — never share, screenshot or upload.",
+    "item": "Item", "value": "Value", "ssh": "SSH Login", "ip": "Server IP", "tz": "Time Zone",
+    "subs": "Proxy Subscriptions (Enable TUN Mode on Desktop)", "use": "Client", "url": "Subscription URL", "mobile": "Shadowrocket (iPhone / iPad)",
+    "nodes": "Nodes: `{reality}` (Primary, TCP 443) and `{tls}` (Backup, TCP 2443).",
+    "hy2_h": "Hysteria2 High-Speed QUIC Node",
+    "hy2_note": "Uses the trusted Let's Encrypt IP certificate (no insecure skip needed). Import directly into Hysteria2-capable clients.",
+    "panel": "3x-ui Panel", "addr": "URL", "user": "Username", "pass": "Password",
+    "cpa_mgmt": "Management Center", "cpa_key": "Management Login Key", "cpa_base": "API Base URL", "api_key": "API Key",
+    "empty": "Fresh install has no upstream accounts yet. Add your own account or provider key in the management center.",
+    "guide_h": "Pre-Flight Check (Anti-Ban & Region Unlock)",
+    "guide_1": "1. In Clash Verge Rev, select Rule mode and enable TUN mode so CLI tools (CC, Codex, OpenCode) and desktop IDEs (AGY) route cleanly.",
+    "guide_2": "2. Open https://ip.net.coffee/claude/ and verify exit IP, DNS, and WebRTC UDP all match your server IP.",
+    "guide_3": "3. Full step-by-step guide & troubleshooting: "
+  }
+}

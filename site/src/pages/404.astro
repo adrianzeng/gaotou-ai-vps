@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro";
+import brand from "../data/brand.json";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Layout title={`404 — ${brand.brand.projectNameZh}`} altPath="/en/">
+  <h1>页面不存在 (404)</h1>
+  <p class="lead">你要找的页面不存在或已移动。</p>
+  <p><a class="btn btn--primary" href={`${base}/`}>返回教程首页</a></p>
+</Layout>

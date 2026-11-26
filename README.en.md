@@ -1,0 +1,76 @@
+# Gaotou AI VPS (`gaotou-ai-vps`)
+
+[中文](./README.md) · **English** · **Step-by-Step Website: https://gaotou.cc.cd/en/**
+
+A clean, agent-automated overseas VPS setup built specifically for **CC (Claude Code), AGY (Antigravity), Codex, OpenCode, Cursor**, and daily cross-border developer workflows.
+
+Why shared proxies break modern AI coding tools:
+1. **Shared abused IPs**: Flagged as high-risk datacenter proxies, triggering instant account bans or endless CAPTCHAs;
+2. **Split-routing & DNS leaks**: Missing auth/telemetry domains or local ISP DNS responses trigger `Region Not Supported`;
+3. **CLI & WebRTC bypass**: System HTTP proxy alone misses terminal subprocesses (`CC`, `Codex`, `OpenCode`) and browser WebRTC UDP traffic.
+
+**How this works**: Rent your own clean overseas VPS, paste one prompt into your local AI agent (`Codex`, `CC`, `AGY`, `OpenCode`, `Cursor`), and let it configure everything remotely in ~10 minutes — SSH key hardening, trusted Let's Encrypt IP certificates, dual Reality/TLS nodes, zero-leak AI routing rules, and a full automated verification suite.
+
+---
+
+## Step 1: Get a Clean Overseas VPS
+
+<!-- BRAND:PROVIDERS_EN:START -->
+### Gaotou's Daily Driver · Dual-ISP Residential IP: YIN-NET
+
+- **Highlights**: Dual-ISP residential native IP · Ultra-low risk & high AI trust score for CC / AGY / Codex
+- **Order Link**: [**Visit YIN-NET Official Site**](https://www.yin-net.com/aff.php?aff=1150)
+- **Notes**: Used daily by Gaotou. Choose a US region and Ubuntu 24.04 (or Debian 12+); no manual SSH needed — your local AI configures everything. Live plans, stock and pricing are as shown on the official website.
+
+> Disclosure: Referral links above support ongoing maintenance of this open-source project at no extra cost to you. Live plans and pricing are subject to the provider's website.
+<!-- BRAND:PROVIDERS_EN:END -->
+
+Make sure the OS is **Ubuntu 24.04 LTS** (or Debian 12+) and note down three items from the dashboard: **Server IPv4, initial root password (or SSH key), and SSH port (default 22)**. Do not install anything manually on the server.
+
+---
+
+## Step 2: Let Your Local AI Configure Everything
+
+Paste the following prompt into your local AI coding assistant:
+
+```text
+Please set up my new server using the Gaotou AI VPS (gaotou-ai-vps) plan.
+
+Repository: https://github.com/adrianzeng/gaotou-ai-vps
+Clone this repository locally, read AGENTS.md and skills/gaotou-ai-vps/SKILL.md in full,
+and run its scripts step by step to deploy and verify my server.
+Never print passwords, keys, or subscription URLs in chat.
+
+My server:
+- IP:
+- Login method: initial password (prompt me via system dialog — do not ask me to paste it in chat)
+- SSH user & port: default
+- SSH alias I want to use: ai
+```
+
+In ~10 minutes:
+- Enter your root password once in the native OS password dialog;
+- Password SSH login is disabled once your local ED25519 key is verified (`ssh ai`);
+- All credentials and subscription URLs are saved locally to your Desktop (`my-server-ai-subscriptions-and-accounts-en.md`, mode `0600`).
+
+---
+
+## Step 3: Import Subscription & Enable TUN Mode
+
+- **Desktop (Windows / macOS / Linux)**: Install [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases), import the **Clash Subscription URL**, select **Rule** mode, and turn on **TUN Mode** so terminal tools (`CC`, `Codex`, `OpenCode`), desktop IDEs (`AGY`), and WebRTC all route cleanly.
+- **iPhone / iPad**: Import the **Shadowrocket Subscription URL** in Shadowrocket.
+- **Verify**: Open <https://ip.net.coffee/claude/> and confirm your exit IP, DNS, and WebRTC UDP all match your server IP with a healthy AI trust score (70+).
+
+---
+
+## Links & Support
+
+<!-- BRAND:FOOTER_EN:START -->
+- **Step-by-Step Website**: <https://gaotou.cc.cd/en/> (Mirror: <https://adrianzeng.github.io/gaotou-ai-vps/>)
+- **Follow & Contact**: X [@gaotoubit](https://x.com/gaotoubit) · Telegram: [@gaotou_ai](https://t.me/gaotou_ai) — Follow Gaotou on X for hands-on CC, AGY, Codex & OpenCode tips. Reach out on X or Telegram if you need remote setup assistance.
+- **Bug Reports**: [GitHub Issues](https://github.com/adrianzeng/gaotou-ai-vps/issues) (Redact IPs, passwords and subscription URLs before posting)
+<!-- BRAND:FOOTER_EN:END -->
+
+## License
+
+[MIT](./LICENSE)

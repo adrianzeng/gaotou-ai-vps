@@ -1,0 +1,67 @@
+{
+  "brand": {
+    "id": "gaotou-ai-vps",
+    "nicknameZh": "糕头",
+    "nicknameEn": "Gaotou",
+    "projectNameZh": "糕头 AI VPS",
+    "projectNameEn": "Gaotou AI VPS",
+    "hotTools": ["CC", "AGY", "Codex", "OpenCode", "Cursor"],
+    "hotToolsFull": [
+      "CC (Claude Code)",
+      "AGY (Antigravity)",
+      "Codex",
+      "OpenCode",
+      "Cursor"
+    ],
+    "repoUrl": "https://github.com/adrianzeng/gaotou-ai-vps",
+    "siteUrl": "https://gaotou.cc.cd",
+    "fallbackSiteUrl": "https://adrianzeng.github.io/gaotou-ai-vps/"
+  },
+  "social": {
+    "xHandle": "@gaotoubit",
+    "xUrl": "https://x.com/gaotoubit",
+    "tgHandle": "@gaotou_ai",
+    "tgUrl": "https://t.me/gaotou_ai",
+    "issuesUrl": "https://github.com/adrianzeng/gaotou-ai-vps/issues",
+    "supportNoteZh": "日常在 X 实测分享 CC、AGY、Codex、OpenCode 等工具技巧与避坑经验；如果部署时遇到特殊卡点需要远程搭把手，欢迎在 X 或 Telegram 联系糕头。",
+    "supportNoteEn": "Follow Gaotou on X for hands-on CC, AGY, Codex & OpenCode tips. Reach out on X or Telegram if you need remote setup assistance."
+  },
+  "vpsProviders": [
+    {
+      "id": "yin-net",
+      "enabled": true,
+      "tagZh": "糕头自用主力 · 双ISP原生住宅IP",
+      "tagEn": "Gaotou's Daily Driver · Dual-ISP Residential IP",
+      "nameZh": "YIN-NET（荫云）",
+      "nameEn": "YIN-NET",
+      "highlightsZh": "双ISP住宅属性原生IP · 风控极低不易弹验证 · 跑 CC / AGY / Codex 信任评分表现优异",
+      "highlightsEn": "Dual-ISP residential native IP · Ultra-low risk & high AI trust score for CC / AGY / Codex",
+      "affiliateUrl": "https://www.yin-net.com/aff.php?aff=1150",
+      "inStock": true,
+      "noteZh": "糕头自己日常跑 AI 工具在用的服务商。下单建议选美国等海外 AI 全量支持地区，系统选 Ubuntu 24.04（或 Debian 12+）。买完不用手动登服务器，直接交给本地 AI 自动配好。具体套餐配置、实时价格与库存以官网显示为准。",
+      "noteEn": "Used daily by Gaotou. Choose a US region and Ubuntu 24.04 (or Debian 12+); no manual SSH needed — your local AI configures everything. Live plans, stock and pricing are as shown on the official website."
+    },
+    {
+      "id": "backup-slot",
+      "enabled": false,
+      "tagZh": "灵活备选 · 按需启用",
+      "tagEn": "Flexible Backup Option",
+      "nameZh": "备选海外云服务器（填入你自己的推广链接后将 enabled 改为 true 即可展示）",
+      "nameEn": "Backup VPS Provider",
+      "highlightsZh": "开通灵活 · 独立海外公网 IPv4",
+      "highlightsEn": "Flexible billing · Dedicated public IPv4",
+      "affiliateUrl": "https://example.com/your-backup-aff-link",
+      "inStock": true,
+      "noteZh": "适合短期测试或作为中转/备用机器；具体计费方式与库存以官网页面为准。",
+      "noteEn": "Good for testing or relay/backup usage; check the official website for live stock and pricing."
+    }
+  ],
+  "companionGuide": {
+    "enabled": false,
+    "titleZh": "海外 AI 订阅与支付通关指南（姊妹篇）",
+    "titleEn": "Overseas AI Subscription & Payment Guide",
+    "descZh": "纯净网络配好后，如果卡在海外 AI 工具订阅或 API 绑卡付款，可查看糕头整理的另一份独立仓库：",
+    "descEn": "Once your clean network is ready, see Gaotou's companion guide on overseas AI subscription & API payments:",
+    "url": "https://pay.gaotou.cc.cd"
+  }
+}

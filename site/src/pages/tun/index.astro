@@ -1,0 +1,42 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import brand from "../../data/brand.json";
+---
+<Layout
+  lang="zh"
+  altPath="/en/tun/"
+  title={`开启 TUN 接管终端与修复 WebRTC 泄露 — ${brand.brand.projectNameZh}`}
+  description="解决终端 CC / Codex / OpenCode 不走代理与浏览器 WebRTC 真实 IP 泄露。"
+>
+  <h1>开启虚拟网卡（TUN）：让终端 CC / AGY 真正走隧道并根治 WebRTC 泄露</h1>
+  <p class="lead">
+    如果你发现浏览器能正常访问国外网页，但命令行里的 <strong>CC、Codex、OpenCode</strong> 依然连接超时，或者检测页提示暴露了国内真实 IP——只需按下面 3 步打开 Clash Verge Rev 的虚拟网卡模式。
+  </p>
+
+  <section>
+    <h2>1. 确认顶部为「规则（Rule）」模式</h2>
+    <p>打开 Clash Verge Rev →「代理（Proxies）」，顶部切换为 <strong>规则（Rule）</strong>。不要选「全局（Global）」，本方案订阅已内置全量 AI 域名置顶走代理、国内网站与微信直连。</p>
+  </section>
+
+  <section>
+    <h2>2. 安装服务并打开「虚拟网卡模式（TUN）」</h2>
+    <div class="card">
+      <p>1. 点击左侧 <strong>设置（Settings）</strong>；</p>
+      <p>2. 找到 <strong>虚拟网卡模式（Tun Mode）</strong>，首次使用点击右侧小齿轮图标 → 点 <strong>安装（Install）</strong> 服务并在系统弹窗点允许；</p>
+      <p>3. 打开 <strong>虚拟网卡模式</strong> 开关（Windows 建议同时在齿轮选项中开启「严格路由 Strict Route」）。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. 终端一行命令实测</h2>
+    <p>新开一个终端窗口（PowerShell 或 macOS 终端），直接运行：</p>
+    <div class="codebox">
+      <div class="codebox__bar">
+        <span>Terminal Check</span>
+        <button class="copy-btn" data-copy="tun-cmd" data-copied="已复制！">复制命令</button>
+      </div>
+      <pre id="tun-cmd"><code>curl -fsSL https://api.ipify.org && echo</code></pre>
+    </div>
+    <p>只要返回的 IP 是你的海外服务器 IP，说明终端里的 CC / Codex / OpenCode 和桌面端 AGY 都已被完整接管！</p>
+  </section>
+</Layout>
