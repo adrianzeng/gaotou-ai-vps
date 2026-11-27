@@ -131,8 +131,8 @@ My server:
     </div>
     <p>
       {isEn
-        ? "A native password dialog will pop up on your screen — enter your root password once (never paste it into chat). In ~10 minutes, all 30+ checks will pass and a credentials file will appear on your Desktop."
-        : "开始后电脑会弹出一个系统密码框，输入一次 root 密码即可（切勿把密码直接发在聊天记录里）。约 10 分钟跑完验收，你的桌面上会自动生成《我的服务器-ai-订阅和账号.md》。"}
+        ? "A native password dialog will pop up on your screen — enter your root password once (never paste it into chat). In ~10 minutes, all 30+ checks will pass and AI will generate a private file on your Desktop (`my-server-ai-subscriptions-and-accounts-en.md`) containing BOTH your Clash subscription URL (for PC / Android / Router) and your Shadowrocket subscription URL (for iPhone / iPad). For security, AI never prints subscription links directly in chat."
+        : "开始后电脑会弹出一个系统密码框，输入一次 root 密码即可（切勿把密码发在聊天里）。约 10 分钟跑完验收后，AI 会在你的「电脑桌面」自动生成《我的服务器-ai-订阅和账号.md》——打开它就能直接拿到「Clash 订阅地址（电脑/安卓用）」和「Shadowrocket 订阅地址（苹果手机用）」（为防泄露，AI 不会把订阅链接直接发在聊天窗口里）。"}
     </p>
   </section>
 
@@ -141,13 +141,18 @@ My server:
     <div class="grid">
       <div class="card">
         <h3>{isEn ? "Windows / macOS / Linux" : "电脑端（首推 Clash Verge Rev）"}</h3>
-        <p>{isEn ? "Import the Clash subscription URL, choose Rule mode, and turn ON TUN Mode so terminal tools (CC, Codex, OpenCode) and WebRTC UDP traffic go through your clean VPS." : "导入桌面文件里的 Clash 订阅地址，选「规则（Rule）」模式，并打开「虚拟网卡模式（TUN）」——确保终端命令行里的 CC / Codex / OpenCode 与桌面 AGY 完整走隧道。"}</p>
+        <p>{isEn ? "Import the Clash subscription URL from your Desktop file, choose Rule mode, and turn ON TUN Mode so terminal tools (CC, Codex, OpenCode) and WebRTC UDP traffic go through your clean VPS." : "打开桌面的《我的服务器-ai-订阅和账号.md》，复制里面的 Clash 订阅地址导入客户端，选「规则（Rule）」模式，并打开「虚拟网卡模式（TUN）」——确保终端里的 CC / Codex / OpenCode 与桌面 AGY 完整走隧道。"}</p>
         <p><a href={href(isEn ? "/en/tun/" : "/tun/")}>{isEn ? "Read the TUN & WebRTC Guide →" : "查看 TUN 开启与防泄露详细步骤 →"}</a></p>
       </div>
       <div class="card">
-        <h3>{isEn ? "iPhone / Android / Router" : "手机端与软路由"}</h3>
-        <p>{isEn ? "iPhone: import the Shadowrocket URL in Shadowrocket. Android: import the Clash URL in FlClash. OpenWrt Router: add the Clash URL in OpenClash (Meta core, disable online converter)." : "iPhone 用 Shadowrocket 导入专属订阅；安卓用 FlClash 导入 Clash 订阅；软路由 OpenClash 直接填 Clash 订阅地址（Meta 内核，关闭在线转换）。"}</p>
+        <h3>{isEn ? "iPhone / Android / Router" : "手机端与软路由（可与电脑同时用）"}</h3>
+        <p>{isEn ? "iPhone: import the Shadowrocket URL in Shadowrocket. Android: import the Clash URL in FlClash. OpenWrt Router: add the Clash URL in OpenClash (Meta core, disable online converter)." : "iPhone 用 Shadowrocket 导入桌面文件里的 Shadowrocket 订阅地址；安卓用 FlClash 导入同一条 Clash 订阅地址；软路由 OpenClash 直接填 Clash 订阅地址（Meta 内核，关闭在线转换）。"}</p>
       </div>
+    </div>
+    <div class="callout">
+      {isEn
+        ? "Device Limit Reminder: Your phone and computer can stay connected at the same time, but please keep simultaneous connected devices to at most 3 (e.g., 1 computer + 1–2 phones/tablets) and never share your subscription with others — too many concurrent devices can trigger AI account risk flags."
+        : "⚠️ 多设备使用提醒：同一台服务器支持你自己的电脑和手机同时在线使用，但请将同时连接的设备控制在 3 台以内（例如 1 台电脑 + 1～2 部手机），切勿把订阅链接分享给别人共用，避免多端并发触发 AI 账号异常风控或抢占带宽。"}
     </div>
   </section>
 
@@ -167,6 +172,10 @@ My server:
 
   <section id="faq">
     <h2>{isEn ? "Common Questions" : "常见问题速查"}</h2>
+    <details class="faq">
+      <summary>{isEn ? "Where is the Clash subscription URL? Can I use my phone and PC together?" : "AI 配好后 Clash 地址在哪？手机和电脑能同时用吗？"}</summary>
+      <p>{isEn ? "For security, AI never prints subscription links in the chat window. Instead, it saves `my-server-<name>-subscriptions-and-accounts.md` directly to your Desktop, which contains both your Clash URL and Shadowrocket URL. You can use your PC and phone simultaneously — just keep total connected devices at or below 3." : "为了防止订阅泄露，AI 不会在聊天框里直接发链接，而是保存在你电脑桌面的《我的服务器-名字-订阅和账号.md》文件里，用记事本打开就能看到 Clash 订阅地址和苹果小火箭订阅地址。手机和电脑可以同时在线使用，但同时连接的设备请不要超过 3 台。"}</p>
+    </details>
     <details class="faq">
       <summary>{isEn ? "Certificate step failed during deployment?" : "部署时证书（cert）阶段报错停下了？"}</summary>
       <p>{isEn ? "In 90% of cases, the cloud provider's Security Group / Firewall blocks inbound TCP port 80. Allow TCP 80, 443, 2443, 2096, 53998 in your provider dashboard and ask your AI to re-run the cert step." : "90% 是因为云服务商后台的「安全组 / 防火墙」拦截了 80 端口。去商家后台放行 TCP 80、443、2443、2096、53998，然后让 AI 重跑 cert 阶段即可。"}</p>

@@ -51,7 +51,7 @@ My server:
 In ~10 minutes:
 - Enter your root password once in the native OS password dialog;
 - Password SSH login is disabled once your local ED25519 key is verified (`ssh ai`);
-- All credentials and subscription URLs are saved locally to your Desktop (`my-server-ai-subscriptions-and-accounts-en.md`, mode `0600`).
+- All credentials and subscription URLs — including **both the Clash Subscription URL (for PC / Android / Router) and the Shadowrocket Subscription URL (for iPhone / iPad)** — are saved locally to your Desktop (`my-server-ai-subscriptions-and-accounts-en.md`, mode `0600`; never echoed in chat for security).
 
 ---
 
@@ -59,6 +59,7 @@ In ~10 minutes:
 
 - **Desktop (Windows / macOS / Linux)**: Install [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases), import the **Clash Subscription URL**, select **Rule** mode, and turn on **TUN Mode** so terminal tools (`CC`, `Codex`, `OpenCode`), desktop IDEs (`AGY`), and WebRTC all route cleanly.
 - **iPhone / iPad**: Import the **Shadowrocket Subscription URL** in Shadowrocket.
+- **Device Limit Reminder**: Your computer and phone can use the server at the same time, **but keep simultaneous connected devices to at most 3** (e.g., 1 computer + 1–2 mobile devices) and never share your subscription URL with others — excessive concurrent devices can trigger AI account risk flags.
 - **Verify**: Open <https://ip.net.coffee/claude/> and confirm your exit IP, DNS, and WebRTC UDP all match your server IP with a healthy AI trust score (70+).
 
 ---

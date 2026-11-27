@@ -71,8 +71,8 @@ def main():
     fake_deploy = {"ip": "203.0.113.10", "alias": "ai", "timezone": "America/Los_Angeles", "features": {"hy2": True, "ai": True}}
     md_zh = gv.render_export_markdown(fake_deploy, fake_creds, "zh")
     md_en = gv.render_export_markdown(fake_deploy, fake_creds, "en")
-    assert "https://gaotou.cc.cd" in md_zh and "hysteria2://" in md_zh and "CLIProxyAPI" in md_zh
-    assert "https://gaotou.cc.cd" in md_en and "Shadowrocket" in md_en
+    assert "https://vps.gaotou.cc.cd" in md_zh and "3 台" in md_zh and "hysteria2://" in md_zh and "CLIProxyAPI" in md_zh
+    assert "https://vps.gaotou.cc.cd" in md_en and "at most 3" in md_en and "Shadowrocket" in md_en
 
     print("ALL ENGINE SELF-CHECKS PASSED")
 

@@ -11,6 +11,8 @@
 | **Android** | [FlClash](https://github.com/chen08209/FlClash/releases) / Clash Meta for Android | **Clash 订阅地址** | 选 **规则** 模式，开启 VPN 虚拟网卡开关 |
 | **软路由（OpenWrt）** | OpenClash | **Clash 订阅地址** | 内核选 **Meta**，在「配置订阅」添加链接，**关闭在线订阅转换** |
 
+> ⚠️ **设备数量限制提醒**：电脑和手机可以同时连接使用，但**同时在线设备请控制在 3 台以内**（仅限本人使用，切勿将订阅链接分享给朋友或多人合租），避免多终端异地并发导致带宽拥堵或触发海外 AI 账号风控。
+
 > 备选提示：如果你习惯使用 Windows 上的 `v2rayN`，请导入 **Shadowrocket 那一行的订阅地址**（纯节点订阅），路由选「绕过大陆」并开启顶部 TUN 模式；但为了获得完整的 CC / AGY / Codex / OpenCode 精细分流与防 DNS 泄露保护，桌面端仍首推 **Clash Verge Rev**。
 
 ---
