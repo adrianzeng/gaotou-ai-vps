@@ -142,7 +142,7 @@ bash "$R" ai save --lang zh
 ## 教程站与交流反馈
 
 <!-- BRAND:FOOTER_ZH:START -->
-- **图文教程主站**：<https://gaotou.cc.cd>（备用地址：<https://adrianzeng.github.io/gaotou-ai-vps/>）
+- **图文教程主站**：<https://vps.gaotou.cc.cd>（备用地址：<https://adrianzeng.github.io/gaotou-ai-vps/>）
 - **关注与交流**：X [@gaotoubit](https://x.com/gaotoubit) · Telegram：[@gaotou_ai](https://t.me/gaotou_ai) — 日常在 X 实测分享 CC、AGY、Codex、OpenCode 等工具技巧与避坑经验；如果部署时遇到特殊卡点需要远程搭把手，欢迎在 X 或 Telegram 联系糕头。
 - **问题反馈**：[GitHub Issues](https://github.com/adrianzeng/gaotou-ai-vps/issues)（提交截图或日志前请务必打码 IP、密码与订阅链接）
 <!-- BRAND:FOOTER_ZH:END -->

@@ -66,7 +66,7 @@ In ~10 minutes:
 ## Links & Support
 
 <!-- BRAND:FOOTER_EN:START -->
-- **Step-by-Step Website**: <https://gaotou.cc.cd/en/> (Mirror: <https://adrianzeng.github.io/gaotou-ai-vps/>)
+- **Step-by-Step Website**: <https://vps.gaotou.cc.cd/en/> (Mirror: <https://adrianzeng.github.io/gaotou-ai-vps/>)
 - **Follow & Contact**: X [@gaotoubit](https://x.com/gaotoubit) · Telegram: [@gaotou_ai](https://t.me/gaotou_ai) — Follow Gaotou on X for hands-on CC, AGY, Codex & OpenCode tips. Reach out on X or Telegram if you need remote setup assistance.
 - **Bug Reports**: [GitHub Issues](https://github.com/adrianzeng/gaotou-ai-vps/issues) (Redact IPs, passwords and subscription URLs before posting)
 <!-- BRAND:FOOTER_EN:END -->
