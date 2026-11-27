@@ -173,6 +173,10 @@ My server:
   <section id="faq">
     <h2>{isEn ? "Common Questions" : "常见问题速查"}</h2>
     <details class="faq">
+      <summary>{isEn ? "What does AI actually install on my server vs. manual setup?" : "AI 在服务器上到底做了什么？跟以前手工搭有什么区别？"}</summary>
+      <p>{isEn ? "Instead of exposing an HTTP web panel, using self-signed certs (`insecure=1`), or pasting your node into third-party online subscription converters (which can leak your dedicated IP), AI runs an 8-stage idempotent pipeline: (1) local ED25519 SSH key bootstrap via OS dialog -> (2) unique random Reality/UUID secrets (`0600`) -> (3) TCP BBR + UFW firewall + disable SSH password login -> (4) domain-free trusted Let's Encrypt IP certificate renewed every 6h -> (5) SHA256-verified 3x-ui + Xray (`Reality 443` + `VLESS-TLS 2443`) -> (6) local `sub-proxy` serving encrypted DoH + CC/AGY rules over `HTTPS 2096` -> (7) daily rule mirror & backup timers -> (8) 30+ verification checks before writing your private Desktop `.md` file." : "以前手工搭不仅要敲命令、买域名或开跳过证书验证（insecure），还常因为去第三方“在线订阅转换”网站转配置而把独享 IP 泄露成万人骑。本方案由 AI 自动跑完 8 步幂等闭环：① 本机弹窗配 SSH 密钥（密码不进聊天框）→ ② 独立随机生成 UUID 与 Reality 密钥 → ③ 开启 BBR 加速、配防火墙并关闭密码登录 → ④ 免买域名签发 Let's Encrypt 正规公网 IP 证书（每 6 小时自动续签）→ ⑤ 校验 SHA256 部署 3x-ui 双协议（Reality 443 + TLS 2443，全程不暴露明文后台）→ ⑥ 本地内置订阅转换层（2096 端口直接下发防 DNS 泄露与 CC/AGY 分流规则）→ ⑦ 每日自动刷新规则与备份 → ⑧ 跑通 30+ 项验收后静默把订阅存到你电脑桌面。"}</p>
+    </details>
+    <details class="faq">
       <summary>{isEn ? "Where is the Clash subscription URL? Can I use my phone and PC together?" : "AI 配好后 Clash 地址在哪？手机和电脑能同时用吗？"}</summary>
       <p>{isEn ? "For security, AI never prints subscription links in the chat window. Instead, it saves `my-server-<name>-subscriptions-and-accounts.md` directly to your Desktop, which contains both your Clash URL and Shadowrocket URL. You can use your PC and phone simultaneously — just keep total connected devices at or below 3." : "为了防止订阅泄露，AI 不会在聊天框里直接发链接，而是保存在你电脑桌面的《我的服务器-名字-订阅和账号.md》文件里，用记事本打开就能看到 Clash 订阅地址和苹果小火箭订阅地址。手机和电脑可以同时在线使用，但同时连接的设备请不要超过 3 台。"}</p>
     </details>

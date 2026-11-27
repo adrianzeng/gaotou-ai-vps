@@ -53,6 +53,29 @@ In ~10 minutes:
 - Password SSH login is disabled once your local ED25519 key is verified (`ssh ai`);
 - All credentials and subscription URLs — including **both the Clash Subscription URL (for PC / Android / Router) and the Shadowrocket Subscription URL (for iPhone / iPad)** — are saved locally to your Desktop (`my-server-ai-subscriptions-and-accounts-en.md`, mode `0600`; never echoed in chat for security).
 
+<details>
+<summary>Curious what AI actually does on your server? Expand Flowchart & Manual vs. AI Comparison</summary>
+
+```mermaid
+flowchart TD
+    A["1. Local SSH Key Bootstrap<br/>OS password dialog (never in chat)<br/>ED25519 key + ~/.ssh/config alias"] --> B["2. Per-Server Random Secrets<br/>Fresh UUID, X25519 Reality keys & tokens<br/>Locked in /etc/gaotou-ai-vps (0600)"]
+    B --> C["3. OS Hardening & BBR<br/>TCP BBR + high-concurrency sysctl<br/>UFW firewall + disable SSH password login"]
+    C --> D["4. Trusted Public IP Certificate<br/>Let's Encrypt short-lived IP cert (no domain needed)<br/>Auto-renewed every 6 hours"]
+    D --> E["5. Dual-Protocol Core Setup<br/>SHA256-verified 3x-ui + Xray<br/>Reality (443) + VLESS-TLS (2443) written to SQLite"]
+    E --> F["6. Local Anti-Leak Subscription Layer<br/>Nginx (2096) -> local sub-proxy<br/>Encrypted DoH + no-resolve + CC/AGY/Codex rules"]
+    F --> G["7. Self-Maintenance Timers<br/>Daily local ruleset refresh<br/>Automated config & DB backups"]
+    G --> H["8. 30+ Checks & Desktop Delivery<br/>Full verification PASS -> private Desktop .md<br/>Clash + Shadowrocket URLs ready to import"]
+```
+
+| Dimension | Manual Setup (1–3 hrs) | Generic One-Click Scripts | AI Agent Setup (`gaotou-ai-vps`) |
+| :--- | :--- | :--- | :--- |
+| **Effort** | SSH, CLI packages, web UI forms, manual keys | Manual SSH + blind bash menu | **1 repo prompt + 1 OS password dialog** |
+| **Secrets** | Root password often left enabled | Prints raw links in terminal | Zero secrets in chat; saved to `0600` Desktop file |
+| **TLS Cert** | Buy a domain or enable unsafe `insecure=1` | Self-signed certs | **Domain-free** trusted Let's Encrypt IP cert |
+| **Routing** | Third-party online subconverters (leaks your IP!) | Raw `vless://` link only | **Built-in local converter** with CC/AGY anti-leak rules |
+
+</details>
+
 ---
 
 ## Step 3: Import Subscription & Enable TUN Mode
