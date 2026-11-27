@@ -1,6 +1,6 @@
 # 糕头 AI VPS (`gaotou-ai-vps`)
 
-**中文** · [English](./README.en.md) · **图文教程站：https://gaotou.cc.cd**
+**中文** · [English](./README.en.md) 
 
 <!-- BRAND:HOT_TOOLS_ZH:START -->
 专为 **CC (Claude Code) / AGY (Antigravity) / Codex / OpenCode / Cursor** 等海外 AI 编程与生产力工具打造的纯净自建节点方案（支持随时扩展最新 AI 工具分流）。
