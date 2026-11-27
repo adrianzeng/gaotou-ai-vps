@@ -1,6 +1,6 @@
 # Gaotou AI VPS (`gaotou-ai-vps`)
 
-[中文](./README.md) · **English** · **Step-by-Step Website: https://gaotou.cc.cd/en/**
+[中文](./README.md) · **English** 
 
 A clean, agent-automated overseas VPS setup built specifically for **CC (Claude Code), AGY (Antigravity), Codex, OpenCode, Cursor**, and daily cross-border developer workflows.
 
