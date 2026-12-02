@@ -63,8 +63,9 @@
 我的服务器信息：
 - 服务器 IP：
 - 登录方式：初始密码（请弹出密码框让我自己输入，不要让我发在聊天记录里）
-- SSH 用户名和端口：默认
-- 以后想用这个名字免密登录：ai
+- SSH 用户名：root（如商家分配了其他用户名请手动修改）
+- SSH 端口：22（请填写商家后台显示的实际 SSH 端口，部分服务商会分配随机端口）
+- 给服务器设置免密登录的别名：ai
 ```
 
 **接下来只需等待约 10 分钟**：
@@ -83,16 +84,19 @@
 git clone https://github.com/adrianzeng/gaotou-ai-vps.git
 cd gaotou-ai-vps/skills/gaotou-ai-vps
 
-# 1. 建立免密登录（弹窗输入一次服务器密码）
+# 1. 给服务器设置免密登录的别名（按后台实际信息修改 IP 和 PORT，用户名默认 root）
 IP="1.2.3.4"
-bash scripts/local/connect.sh --alias ai --host "$IP" --port 22 --user root --password-dialog
+PORT="22"
+USER_NAME="root"
+ALIAS="ai"
+bash scripts/local/connect.sh --alias "$ALIAS" --host "$IP" --port "$PORT" --user "$USER_NAME" --password-dialog
 
 # 2. 一键上传 + 自动跑完所有阶段与 30+ 项验收 + 保存订阅到桌面
 R=scripts/local/remote.sh
-bash "$R" ai upload && \
-bash "$R" ai init --ip "$IP" --alias ai --timezone America/Los_Angeles && \
-bash "$R" ai all && \
-bash "$R" ai save --lang zh
+bash "$R" "$ALIAS" upload && \
+bash "$R" "$ALIAS" init --ip "$IP" --alias "$ALIAS" --timezone America/Los_Angeles && \
+bash "$R" "$ALIAS" all && \
+bash "$R" "$ALIAS" save --lang zh
 ```
 
 *(可选：若想同时开启 Hysteria2 抗丢包高速节点，在 `init` 那行末尾加 `--with-hy2`，并在商家后台放行 `UDP 8443`。)*

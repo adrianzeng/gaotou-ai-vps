@@ -44,8 +44,9 @@ Never print passwords, keys, or subscription URLs in chat.
 My server:
 - IP:
 - Login method: initial password (prompt me via system dialog — do not ask me to paste it in chat)
-- SSH user & port: default
-- SSH alias I want to use: ai
+- SSH username: root (change manually if your provider assigned a different user)
+- SSH port: 22 (enter the actual SSH port from your dashboard — some providers assign random ports)
+- Alias for passwordless SSH login: ai
 ```
 
 In ~10 minutes:
