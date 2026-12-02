@@ -73,33 +73,29 @@
 - 验收全部 `PASS` 后，AI 会在你的**电脑桌面**自动生成一份私密文件 `我的服务器-ai-订阅和账号.md`（为防止链接泄露，AI 不会把订阅地址直接打印在聊天窗口里）。打开这份桌面文件，里面直接包含**电脑/安卓用的 Clash 订阅地址**和**苹果手机用的 Shadowrocket 订阅地址**。
 
 <details>
-<summary>手边暂时没有能执行命令的 AI？点此查看「纯手动复制粘贴命令」路线</summary>
+<summary>国内 AI 拒答或手边没有 AI？点此查看「无 AI 纯手动一键部署」路线</summary>
 
-在**你自己电脑**的终端（macOS 终端，或 Windows 安装 [Git for Windows](https://git-scm.com/download/win) 后打开 **Git Bash**）依次执行（把 `你的IP` 和 `ai` 换成你自己的）：
+完整图文流程图（含**国内连不上 GitHub 时用系统自带 PowerShell 让海外服务器自拉取代码**的零依赖方案）见 👉 **[04-无AI纯手动一键部署流程图与操作手册](./docs/04-无AI纯手动一键部署流程图与操作手册.md)**。
+
+若本机已有 [Git for Windows](https://git-scm.com/download/win)（Git Bash）或使用 macOS 终端，只需复制以下 3 段即可一键跑通（把 `1.2.3.4` 换成你的服务器 IP）：
 
 ```bash
 git clone https://github.com/adrianzeng/gaotou-ai-vps.git
 cd gaotou-ai-vps/skills/gaotou-ai-vps
 
-# 1. 建立免密登录（会提示输入一次服务器密码）
-bash scripts/local/connect.sh --alias ai --host 你的IP --port 22 --user root --password-prompt
+# 1. 建立免密登录（弹窗输入一次服务器密码）
+IP="1.2.3.4"
+bash scripts/local/connect.sh --alias ai --host "$IP" --port 22 --user root --password-dialog
 
-# 2. 上传并依次执行各阶段（美西用 America/Los_Angeles，东京用 Asia/Tokyo，首尔用 Asia/Seoul）
+# 2. 一键上传 + 自动跑完所有阶段与 30+ 项验收 + 保存订阅到桌面
 R=scripts/local/remote.sh
-bash "$R" ai upload
-bash "$R" ai init --ip 你的IP --alias ai --timezone America/Los_Angeles
-bash "$R" ai base
-bash "$R" ai cert
-bash "$R" ai xui
-bash "$R" ai sub
-bash "$R" ai maint
-
-# 3. 全量验收并将订阅信息保存到桌面
-bash "$R" ai verify --full
+bash "$R" ai upload && \
+bash "$R" ai init --ip "$IP" --alias ai --timezone America/Los_Angeles && \
+bash "$R" ai all && \
 bash "$R" ai save --lang zh
 ```
 
-*(可选：若想同时开启 Hysteria2 抗丢包高速节点，在 `sub` 之后多跑一行 `bash "$R" ai hy2`，并在商家后台放行 `UDP 8443`。)*
+*(可选：若想同时开启 Hysteria2 抗丢包高速节点，在 `init` 那行末尾加 `--with-hy2`，并在商家后台放行 `UDP 8443`。)*
 
 </details>
 
